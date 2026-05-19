@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugar Pop Design System</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --surface: #fff8f8;
+      --surface-dim: #fcced9;
+      --surface-bright: #fff8f8;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #fff0f2;
+      --surface-container: #ffe8ed;
+      --surface-container-high: #ffe1e7;
+      --surface-container-highest: #ffd9e2;
+      --on-surface: #2d141c;
+      --on-surface-variant: #3d4850;
+      --inverse-surface: #452830;
+      --inverse-on-surface: #ffecef;
+      --outline: #6d7881;
+      --outline-variant: #bdc8d2;
+      --surface-tint: #00658d;
+
+      --primary: #00658d;
+      --on-primary: #ffffff;
+      --primary-container: #00baff;
+      --on-primary-container: #004764;
+      --inverse-primary: #81cfff;
+
+      --secondary: #705d00;
+      --on-secondary: #ffffff;
+      --secondary-container: #fdd400;
+      --on-secondary-container: #6f5c00;
+
+      --tertiary: #5d5f5f;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #adaeae;
+      --on-tertiary-container: #404242;
+
+      --error: #ba1a1a;
+      --on-error: #ffffff;
+      --error-container: #ffdad6;
+      --on-error-container: #93000a;
+
+      --background: #fff8f8;
+      --on-background: #2d141c;
+      --surface-variant: #ffd9e2;
+
+      --headline-font: 'Bricolage Grotesque', sans-serif;
+      --body-font: 'Quicksand', sans-serif;
+
+      --rounded-sm: 0.5rem;
+      --rounded-default: 1rem;
+      --rounded-md: 1.5rem;
+      --rounded-lg: 2rem;
+      --rounded-xl: 3rem;
+      --rounded-full: 9999px;
+
+      --spacing-unit: 8px;
+      --gutter: 24px;
+      --margin-mobile: 16px;
+      --margin-desktop: 48px;
+      --container-max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--on-background);
+      font-family: var(--body-font);
+      padding: var(--margin-desktop);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: auto;
+    }
+
+    h1 {
+      font-family: var(--headline-font);
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: var(--headline-font);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 48px;
+      margin-bottom: 16px;
+    }
+
+    p,
+    li {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: white;
+      border: 3px solid #2d292e;
+      border-radius: var(--rounded-lg);
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: 6px 6px 0 #2d292e;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ffd600;
+      border: 2px solid #2d292e;
+      border-radius: var(--rounded-full);
+      padding: 8px 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #00baff;
+      color: white;
+      border: 3px solid #2d292e;
+      border-radius: var(--rounded-full);
+      padding: 14px 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 4px 4px 0 #2d292e;
+      transition: 0.2s ease;
+      margin-top: 16px;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+    }
+
+    .button:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 transparent;
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    .color-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .color-box {
+      border: 3px solid #2d292e;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: 4px 4px 0 #2d292e;
+      background: white;
+    }
+
+    .color-preview {
+      height: 120px;
+    }
+
+    .color-info {
+      padding: 16px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: var(--margin-mobile);
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Sugar Pop Design System</h1>
+
+    <div class="card">
+      <span class="tag">Brand & Style</span>
+
+      <p>
+        The design system is built on a "Saturday Morning Cartoon" aesthetic—vibrant,
+        high-energy, and unapologetically playful. It shifts away from cinematic
+        seriousness into a world of "Sticker-Art Minimalism."
+      </p>
+
+      <p>
+        The goal is to evoke nostalgia and joy through a tactile, hand-drawn feel
+        that treats every UI element like a collectible sticker or a frame from a
+        classic animation.
+      </p>
+
+      <a href="#" class="button">Explore Design</a>
+    </div>
+
+    <h2>Colors</h2>
+
+    <div class="color-boxes">
+
+      <div class="color-box">
+        <div class="color-preview" style="background:#FFD1DC;"></div>
+        <div class="color-info">
+          Candy Pink<br>#FFD1DC
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color-preview" style="background:#00BAFF;"></div>
+        <div class="color-info">
+          Sky Blue<br>#00BAFF
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color-preview" style="background:#FFD600;"></div>
+        <div class="color-info">
+          Electric Yellow<br>#FFD600
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color-preview" style="background:#FFFFFF;"></div>
+        <div class="color-info">
+          Pure White<br>#FFFFFF
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color-preview" style="background:#2D292E;"></div>
+        <div class="color-info" style="color:white;">
+          Ink Black<br>#2D292E
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <span class="tag">Typography</span>
+
+      <p>
+        Typography is split between the quirky, expressive Bricolage Grotesque
+        for headlines and the soft, geometric Quicksand for functional text.
+      </p>
+
+      <p>
+        Headlines should feel chunky and impactful with tight spacing and strong weight.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Layout & Spacing</span>
+
+      <ul>
+        <li>12-column fluid desktop grid</li>
+        <li>24px gutters for spacious separation</li>
+        <li>16px mobile margins</li>
+        <li>Generous internal padding</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">Elevation & Depth</span>
+
+      <p>
+        The design system uses hard-offset shadows instead of blurry shadows
+        to create a tactile sticker-like effect.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Shapes</span>
+
+      <p>
+        Pill-shapes dominate the system. Sharp corners are prohibited.
+        Everything should feel soft, squishy, and playful.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Components</span>
+
+      <ul>
+        <li>Large pill-shaped buttons</li>
+        <li>White cards with thick black borders</li>
+        <li>Rounded input fields</li>
+        <li>Sticker-like chips and badges</li>
+        <li>Mini-card list pods</li>
+        <li>Cartoon-inspired checkboxes</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>
